@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en" x-data="{ lang: 'en', scrolled: false }" @scroll.window="scrolled = (window.pageYOffset > 50)" :dir="lang === 'ar' ? 'rtl' : 'ltr'">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>MOHAMMAD ALHARBI | Portfolio</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/alpinejs/3.13.3/cdn.min.js" defer></script>
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;700;900&family=Space+Grotesk:wght@300;400;600;700&display=swap');
+        
+        :root { 
+            --accent: #d4af37; /* ذهبي خفيف */
+            --accent-muted: rgba(212, 175, 55, 0.2);
+            --bg-deep: #0a0c10; 
+        }
+
+        body { 
+            background-color: var(--bg-deep); 
+            color: #e2e8f0; 
+            font-family: 'Space Grotesk', 'Cairo', sans-serif; 
+            scroll-behavior: smooth; 
+            overflow-x: hidden; /* منع السكرول يمين ويسار نهائياً */
+            width: 100%;
+        }
+
+        /* منع مشاكل العرض في الهواتف */
+        * { box-sizing: border-box; }
+
+        .grid-bg { 
+            background-image: linear-gradient(rgba(212, 175, 55, 0.02) 1px, transparent 1px), 
+                              linear-gradient(90deg, rgba(212, 175, 55, 0.02) 1px, transparent 1px); 
+            background-size: 40px 40px; 
+            position: fixed; inset: 0; z-index: -1; 
+        }
+
+        .glow-text { 
+            background: linear-gradient(135deg, #ffffff 0%, var(--accent) 100%); 
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent; 
+        }
+
+        .hero-gradient { 
+            background: radial-gradient(circle at center, rgba(212, 175, 55, 0.05) 0%, transparent 70%); 
+        }
+
+        .exp-card { 
+            background: rgba(20, 24, 30, 0.8); 
+            border-left: 3px solid var(--accent); 
+            transition: 0.3s ease; 
+            width: 100%;
+        }
+        
+        [dir="rtl"] .exp-card { border-left: 0; border-right: 3px solid var(--accent); }
+
+        .skill-badge { 
+            background: var(--accent-muted); 
+            border: 1px solid rgba(212, 175, 55, 0.3); 
+            color: var(--accent);
+            transition: 0.3s;
+        }
+
+        .skill-badge:hover { 
+            background: var(--accent); 
+            color: var(--bg-deep); 
+        }
+
+        .proj-box { 
+            border: 1px solid rgba(212, 175, 55, 0.1); 
+            background: rgba(255, 255, 255, 0.02); 
+            transition: 0.4s; 
+        }
+
+        .progress-bar { 
+            position: fixed; top: 0; left: 0; height: 3px; 
+            background: var(--accent); z-index: 100; 
+        }
+
+        .icon-gold { color: var(--accent) !important; }
+
+        /* تعديلات للهواتف */
+        @media (max-width: 640px) {
+            .text-responsive { font-size: 2.5rem !important; line-height: 1.1; }
+            .section-padding { padding-left: 1.5rem !important; padding-right: 1.5rem !important; }
+        }
+
+        [dir="rtl"] { font-family: 'Cairo', sans-serif; }
+    </style>
+</head>
+<body x-init="AOS.init({duration: 800, once: true})">
+
+    <div class="grid-bg"></div>
+    <div class="progress-bar" id="myBar"></div>
+
+    <nav class="fixed w-full z-50 transition-all duration-300" :class="scrolled ? 'py-3 bg-black/95 backdrop-blur-md border-b border-yellow-900/20' : 'py-6 bg-transparent'">
+        <div class="max-w-7xl mx-auto px-6 flex justify-between items-center">
+            <div class="text-xl font-bold glow-text tracking-wider uppercase" x-text="lang === 'en' ? 'M. ALHARBI' : 'محمد الحربي'"></div>
+            <button @click="lang = (lang === 'en' ? 'ar' : 'en')" class="px-5 py-1.5 rounded-full border border-yellow-700/40 text-[10px] font-bold uppercase hover:bg-yellow-700/20 transition-all flex items-center gap-2">
+                <i class="fas fa-globe icon-gold"></i>
+                <span x-text="lang === 'en' ? 'العربية' : 'English'"></span>
+            </button>
+        </div>
+    </nav>
+
+    <section class="min-h-screen flex flex-col justify-center items-center px-6 text-center hero-gradient">
+        <div data-aos="fade-up">
+            <h1 class="text-5xl md:text-8xl font-black mb-6 uppercase tracking-tight text-responsive">
+                <span x-text="lang === 'en' ? 'MOHAMMAD' : 'محمد'"></span><br>
+                <span class="glow-text" x-text="lang === 'en' ? 'ALHARBI' : 'الحربي'"></span>
+            </h1>
+            <p class="text-lg md:text-xl text-yellow-600/80 font-light tracking-[0.2em] mb-10 uppercase" x-text="lang === 'en' ? 'Civil Engineer' : 'مهندس مدني'"></p>
+            <div class="flex flex-col md:flex-row justify-center gap-4 md:gap-8 text-xs font-mono text-slate-500">
+                <span class="flex items-center justify-center gap-2"><i class="fas fa-phone icon-gold"></i>+966580961606</span>
+                <span class="flex items-center justify-center gap-2"><i class="fas fa-envelope icon-gold"></i>alharbimohammad79@gmail.com</span>
+                <span class="flex items-center justify-center gap-2"><i class="fas fa-map-marker-alt icon-gold"></i><span x-text="lang === 'en' ? 'Madinah, KSA' : 'المدينة المنورة، السعودية'"></span></span>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-20 section-padding bg-black/40 border-y border-yellow-900/10">
+        <div class="max-w-4xl mx-auto text-center" data-aos="fade-up">
+            <h2 class="text-[10px] font-bold tracking-[0.4em] text-yellow-700 uppercase mb-8" x-text="lang === 'en' ? 'Professional Summary' : 'الملخص المهني'"></h2>
+            <p class="text-xl md:text-2xl font-light leading-relaxed text-slate-300 italic" 
+               x-text="lang === 'en' ? 'Motivated and detail-oriented Civil Engineer with three years of hands-on experience. Demonstrated ability to apply engineering principles, technical skills, and practical knowledge to support project execution and achieve high-quality outcomes.' : 'مهندس مدني طموح ودقيق، يمتلك خبرة عملية تمتد لثلاث سنوات. لديه قدرة مثبتة على تطبيق المبادئ الهندسية والمهارات التقنية لدعم تنفيذ المشاريع وتحقيق نتائج عالية الجودة.'"></p>
+        </div>
+    </section>
+
+    <section class="py-24 section-padding max-w-6xl mx-auto">
+        <h2 class="text-4xl font-bold mb-16 text-center glow-text uppercase tracking-widest" x-text="lang === 'en' ? 'Experience' : 'الخبرة العملية'"></h2>
+        
+        <div class="space-y-10">
+            <div class="exp-card p-8 rounded-xl" data-aos="fade-up">
+                <div class="flex flex-col md:flex-row justify-between mb-6 gap-4 border-b border-yellow-900/20 pb-4">
+                    <div>
+                        <h3 class="text-xl font-bold text-yellow-600 uppercase" x-text="lang === 'en' ? 'Assistant Project Manager' : 'مساعد مدير مشروع'"></h3>
+                        <p class="text-sm text-slate-400" x-text="lang === 'en' ? 'Abalkhail Consulting Engineering' : 'شركة أبوالخيل للاستشارات الهندسية'"></p>
+                    </div>
+                    <div class="md:text-right">
+                        <p class="text-xs font-bold text-yellow-700" x-text="lang === 'en' ? '11/2024 TO Present' : '11/2024 - الآن'"></p>
+                    </div>
+                </div>
+                <ul class="grid md:grid-cols-2 gap-4 text-xs text-slate-400">
+                    <li class="flex gap-2"><i class="fas fa-check-square mt-1 icon-gold"></i><span x-text="lang === 'en' ? 'Supervise operation and maintenance of stormwater drainage networks.' : 'الإشراف على تشغيل وصيانة شبكات تصريف مياه الأمطار.'"></span></li>
+                    <li class="flex gap-2"><i class="fas fa-check-square mt-1 icon-gold"></i><span x-text="lang === 'en' ? 'Develop and implement new work mechanisms for efficiency.' : 'تطوير وتنفيذ آليات عمل جديدة لتحسين الكفاءة.'"></span></li>
+                    <li class="flex gap-2"><i class="fas fa-check-square mt-1 icon-gold"></i><span x-text="lang === 'en' ? 'Prepare and update implementation schedules and work plans.' : 'إعداد وتحديث جداول التنفيذ وخطط العمل.'"></span></li>
+                    <li class="flex gap-2"><i class="fas fa-check-square mt-1 icon-gold"></i><span x-text="lang === 'en' ? 'Track project KPIs and project scope by dashboards.' : 'تتبع مؤشرات الأداء ونطاق المشروع عبر لوحات المعلومات.'"></span></li>
+                </ul>
+            </div>
+
+            <div class="exp-card p-8 rounded-xl" data-aos="fade-up">
+                <div class="flex flex-col md:flex-row justify-between mb-6 gap-4 border-b border-yellow-900/20 pb-4">
+                    <div>
+                        <h3 class="text-xl font-bold text-yellow-600 uppercase" x-text="lang === 'en' ? 'Performance Specialist' : 'أخصائي أداء'"></h3>
+                        <p class="text-sm text-slate-400" x-text="lang === 'en' ? 'Elm Company | PMO of Medinah Amanah' : 'شركة علم | مكتب إدارة المشاريع بأمانة المدينة'"></p>
+                    </div>
+                    <div class="md:text-right text-xs font-bold text-yellow-700">04/2024 - 11/2024</div>
+                </div>
+                <ul class="grid md:grid-cols-2 gap-4 text-xs text-slate-400">
+                    <li class="flex gap-2"><i class="fas fa-check-square mt-1 icon-gold"></i><span x-text="lang === 'en' ? 'Monitored departmental performance against approved KPIs.' : 'مراقبة أداء الأقسام مقابل مؤشرات الأداء المعتمدة.'"></span></li>
+                    <li class="flex gap-2"><i class="fas fa-check-square mt-1 icon-gold"></i><span x-text="lang === 'en' ? 'Reviewed and approved municipality road project violations.' : 'مراجعة واعتماد مخالفات مشاريع الطرق البلدية.'"></span></li>
+                    <li class="flex gap-2"><i class="fas fa-check-square mt-1 icon-gold"></i><span x-text="lang === 'en' ? 'Prepared performance reports and dashboards for management.' : 'إعداد تقارير الأداء ولوحات المعلومات للإدارة.'"></span></li>
+                    <li class="flex gap-2"><i class="fas fa-check-square mt-1 icon-gold"></i><span x-text="lang === 'en' ? 'Monitor field work progress through dashboards.' : 'مراقبة سير العمل الميداني عبر لوحات المعلومات.'"></span></li>
+                </ul>
+            </div>
+
+            <div class="exp-card p-8 rounded-xl" data-aos="fade-up">
+                <div class="flex flex-col md:flex-row justify-between mb-6 gap-4 border-b border-yellow-900/20 pb-4">
+                    <div>
+                        <h3 class="text-xl font-bold text-yellow-600 uppercase" x-text="lang === 'en' ? 'QHSE Engineer' : 'مهندس جودة وسلامة وبيئة'"></h3>
+                        <p class="text-sm text-slate-400" x-text="lang === 'en' ? 'Applus GECO Company' : 'شركة أبليوس جيكو'"></p>
+                    </div>
+                    <div class="md:text-right text-xs font-bold text-yellow-700">04/2023 - 04/2024</div>
+                </div>
+                <ul class="grid md:grid-cols-2 gap-4 text-xs text-slate-400">
+                    <li class="flex gap-2"><i class="fas fa-check-square mt-1 icon-gold"></i><span x-text="lang === 'en' ? 'Monitor occupational health and safety (OHS) on site.' : 'مراقبة الصحة والسلامة المهنية في الموقع.'"></span></li>
+                    <li class="flex gap-2"><i class="fas fa-check-square mt-1 icon-gold"></i><span x-text="lang === 'en' ? 'Ensure proper closure of observations and corrective actions.' : 'ضمان الإغلاق الصحيح للملاحظات والإجراءات التصحيحية.'"></span></li>
+                    <li class="flex gap-2"><i class="fas fa-check-square mt-1 icon-gold"></i><span x-text="lang === 'en' ? 'Prepare daily and monthly progress and asset reports.' : 'إعداد تقارير الإنجاز اليومية وحالة الأصول.'"></span></li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-24 section-padding bg-black">
+        <div class="max-w-7xl mx-auto grid md:grid-cols-2 gap-16">
+            <div data-aos="fade-right">
+                <h2 class="text-3xl font-bold mb-12 uppercase tracking-wide" x-text="lang === 'en' ? 'Education' : 'التعليم'"></h2>
+                <div class="border-l-2 border-yellow-700/30 pl-6 space-y-8">
+                    <div>
+                        <h4 class="text-lg font-bold text-white uppercase" x-text="lang === 'en' ? 'Taibah University' : 'جامعة طيبة'"></h4>
+                        <p class="text-yellow-600 text-sm mb-4" x-text="lang === 'en' ? 'Bachelor of Civil Engineering (2022)' : 'بكالوريوس هندسة مدنية (2022)'"></p>
+                        <div class="text-xs text-slate-500 bg-white/5 p-4 rounded-lg border border-yellow-900/10">
+                            <strong class="text-yellow-600" x-text="lang === 'en' ? 'Graduation Project:' : 'مشروع التخرج:'"></strong> 
+                            <span x-text="lang === 'en' ? 'Structural design of Boulevard (LEED).' : 'التصميم الإنشائي للبوليفارد (LEED).'"></span>
+                        </div>
+                    </div>
+                </div>
+                <div class="mt-12">
+                    <h4 class="text-sm font-bold uppercase mb-6 text-slate-400" x-text="lang === 'en' ? 'Certifications' : 'الشهادات'"></h4>
+                    <div class="flex flex-wrap gap-3">
+                        <span class="text-[10px] px-4 py-2 bg-yellow-700/5 border border-yellow-700/20 rounded text-yellow-600 uppercase font-bold" x-text="lang === 'en' ? 'AutoCAD Workshop' : 'ورشة عمل أوتوكاد'"></span>
+                        <span class="text-[10px] px-4 py-2 bg-yellow-700/5 border border-yellow-700/20 rounded text-yellow-600 uppercase font-bold" x-text="lang === 'en' ? 'Revit Workshop' : 'ورشة عمل ريفيت'"></span>
+                    </div>
+                </div>
+            </div>
+
+            <div data-aos="fade-left">
+                <h2 class="text-3xl font-bold mb-12 uppercase tracking-wide" x-text="lang === 'en' ? 'Expertise' : 'المهارات'"></h2>
+                <div class="flex flex-wrap gap-3">
+                    <template x-for="skill in ['Power BI', 'AutoCAD', 'ETABS', 'Revit', 'QGIS', 'Naviswork', 'SAP2000', 'SAFE', 'Leadership', 'Problem-Solving', 'Reporting', 'MS Office']">
+                        <span class="skill-badge px-4 py-2 rounded text-[10px] font-bold uppercase tracking-widest" x-text="skill"></span>
+                    </template>
+                </div>
+                <div class="mt-12 p-6 bg-white/5 rounded-xl border border-yellow-900/10">
+                    <p class="text-[9px] text-yellow-700 uppercase tracking-[0.3em] mb-4 font-bold" x-text="lang === 'en' ? 'Languages' : 'اللغات'"></p>
+                    <div class="flex gap-8 text-xs font-bold uppercase">
+                        <span x-text="lang === 'en' ? 'Arabic (Native)' : 'العربية (الأم)'"></span>
+                        <span x-text="lang === 'en' ? 'English (Professional)' : 'الإنجليزية (احترافي)'"></span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-24 section-padding max-w-7xl mx-auto">
+        <h2 class="text-3xl font-bold mb-16 text-center uppercase glow-text" x-text="lang === 'en' ? 'Independent Projects' : 'المشاريع المستقلة'"></h2>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            <div class="proj-box p-8 rounded-xl text-center" data-aos="fade-up">
+                <i class="fas fa-map-marked-alt text-2xl icon-gold mb-6"></i>
+                <h4 class="text-sm font-bold mb-3 uppercase text-white" x-text="lang === 'en' ? 'QGIS Mapping' : 'خرائط QGIS'"></h4>
+                <p class="text-[11px] text-slate-500" x-text="lang === 'en' ? 'Reclassifying and mapping Medina streets.' : 'إعادة تصنيف ورسم خرائط شوارع المدينة.'"></p>
+            </div>
+            <div class="proj-box p-8 rounded-xl text-center" data-aos="fade-up" data-aos-delay="100">
+                <i class="fas fa-cubes text-2xl icon-gold mb-6"></i>
+                <h4 class="text-sm font-bold mb-3 uppercase text-white" x-text="lang === 'en' ? 'BIM Design' : 'تصميم BIM'"></h4>
+                <p class="text-[11px] text-slate-500" x-text="lang === 'en' ? 'Structural design of hotels using Revit.' : 'التصميم الإنشائي للفنادق عبر ريفيت.'"></p>
+            </div>
+            <div class="proj-box p-8 rounded-xl text-center" data-aos="fade-up" data-aos-delay="200">
+                <i class="fas fa-draw-polygon text-2xl icon-gold mb-6"></i>
+                <h4 class="text-sm font-bold mb-3 uppercase text-white" x-text="lang === 'en' ? 'Surveying' : 'أعمال مساحية'"></h4>
+                <p class="text-[11px] text-slate-500" x-text="lang === 'en' ? 'University campus mapping and surveying.' : 'مسح ورسم خرائط مرافق الحرم الجامعي.'"></p>
+            </div>
+            <div class="proj-box p-8 rounded-xl text-center" data-aos="fade-up" data-aos-delay="300">
+                <i class="fas fa-tachometer-alt text-2xl icon-gold mb-6"></i>
+                <h4 class="text-sm font-bold mb-3 uppercase text-white" x-text="lang === 'en' ? 'KPI Dashboards' : 'لوحات الأداء'"></h4>
+                <p class="text-[11px] text-slate-500" x-text="lang === 'en' ? 'Monitoring field works via Power BI.' : 'متابعة الأعمال الميدانية عبر Power BI.'"></p>
+            </div>
+        </div>
+    </section>
+
+    <footer class="py-16 text-center border-t border-yellow-900/10 bg-black/80">
+        <div class="flex justify-center gap-10 mb-10 text-2xl">
+            <a href="mailto:alharbimohammad79@gmail.com" class="hover:text-yellow-600 transition text-slate-500"><i class="far fa-envelope"></i></a>
+            <a href="https://wa.me/966580961606" class="hover:text-yellow-600 transition text-slate-500"><i class="fab fa-whatsapp"></i></a>
+            <a href="tel:0580961606" class="hover:text-yellow-600 transition text-slate-500"><i class="fas fa-phone"></i></a>
+        </div>
+        <p class="text-slate-700 text-[9px] font-bold tracking-[0.8em] uppercase" x-text="lang === 'en' ? '© 2026 MOHAMMAD ALHARBI | PORTFOLIO' : '© 2026 محمد الحربي | الموقع الشخصي'"></p>
+    </footer>
+
+    <script>
+        window.onscroll = function() {
+            var winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+            var height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            var scrolled = (winScroll / height) * 100;
+            document.getElementById("myBar").style.width = scrolled + "%";
+        };
+    </script>
+</body>
+</html>
